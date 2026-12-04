@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0c11">
+<meta name="robots" content="noindex">
+<title>Bağlantı yok · Odakoda</title>
+<!-- Bu sayfa internet yokken gösterilir: hiçbir dış dosyaya ihtiyaç duymaz (stil, logo ve betik içeride). -->
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    display: grid; place-items: center; padding: 24px;
+    background: #0a0c11; color: #eceef4;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; overflow: hidden;
+  }
+  .glow { position: fixed; left: 50%; top: 30%; width: 480px; height: 480px; transform: translate(-50%, -50%);
+    border-radius: 50%; background: radial-gradient(closest-side, rgba(255,107,74,.16), transparent); pointer-events: none; }
+  .grid { position: fixed; inset: 0; pointer-events: none; opacity: .5;
+    background-image: linear-gradient(to right, rgba(35,42,58,.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(35,42,58,.45) 1px, transparent 1px);
+    background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%); }
+  main { position: relative; width: 100%; max-width: 360px; text-align: center; animation: up .5s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .logo { width: 56px; height: 56px; margin: 0 auto; display: block; }
+  .badge { width: 64px; height: 64px; margin: 32px auto 0; border-radius: 18px; border: 1px solid #232a3a; background: #151922;
+    display: grid; place-items: center; }
+  h1 { margin-top: 24px; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+  p { margin: 8px auto 0; max-width: 300px; font-size: 14.5px; line-height: 1.65; color: #b6bccb; }
+  button { margin-top: 28px; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 12px;
+    border: 1px solid #232a3a; background: #1b2030; color: #eceef4; font: 500 14px/1 inherit; cursor: pointer; }
+  button:hover { background: #222839; }
+  button:disabled { opacity: .6; cursor: default; }
+  .note { margin-top: 24px; font-size: 12px; color: #535b6e; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #ffc15c; display: inline-block; margin-right: 6px;
+    animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { main, .dot { animation: none; } }
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div class="glow"></div>
+<main>
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="16" fill="#151922"/>
+    <rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="none" stroke="#2a3142"/>
+    <path d="M8 29q12-6.5 23 0v24q-11-6.5-23 0z" fill="#ff6b4a"/>
+    <path d="M56 29q-12-6.5-23 0v24q11-6.5 23 0z" fill="#ffb35c"/>
+    <rect x="22.5" y="13" width="5.2" height="10" rx="2.6" fill="#ffd27a"/>
+    <rect x="29.4" y="7" width="5.2" height="16" rx="2.6" fill="#ffd27a"/>
+    <rect x="36.3" y="13" width="5.2" height="10" rx="2.6" fill="#ffd27a"/>
+  </svg>
+  <div class="badge" aria-hidden="true">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffc15c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M19 12.86a10 10 0 0 0-2.01-1.42"/>
+      <path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="m2 2 20 20"/>
+    </svg>
+  </div>
+  <h1>Bağlantı yok</h1>
+  <p>Odakoda çalışmak için internete ihtiyaç duyar. Bağlantın geri gelince sayfa kendiliğinden açılır.</p>
+  <button id="retry" type="button">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
+    </svg>
+    Tekrar dene
+  </button>
+  <p class="note"><span class="dot"></span>Gizliliğin için odalar ve mesajlar bu cihazda saklanmaz.</p>
+</main>
+<script>
+  // Bağlantı gelince bulunulan sayfayı yeniden yükle (service worker bu sayfayı o adresin yerine gösteriyor)
+  window.addEventListener("online", function () { location.reload(); });
+  document.getElementById("retry").addEventListener("click", function () {
+    this.disabled = true;
+    location.reload();
+  });
+</script>
+</body>
+</html>

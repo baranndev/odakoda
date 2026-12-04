@@ -1,0 +1,12 @@
+node_modules
+.next
+.env
+storage/
+next-env.d.ts
+*.tsbuildinfo
+tools/
+telefon-qr.png
+vendor/
+cloudflare/runner/public/
+.wrangler/
+tanitim/

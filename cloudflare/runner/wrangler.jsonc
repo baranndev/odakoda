@@ -1,0 +1,12 @@
+// Kod çalıştırıcı: yalnızca statik dosyalar (kod yok). Dosyaları scripts/build-runner.ts hazırlar.
+// Yükleme: npm run runner:deploy  →  çıkan adresi .env içinde NEXT_PUBLIC_RUNNER_URL olarak ayarla.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "odakoda-runner",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}
